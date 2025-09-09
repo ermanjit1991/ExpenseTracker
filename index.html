@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <h1>Manjit</h1>
+      <span class="title">Web Developer</span>
+    </div>
+    <div class="header-right">
+      <a href="https://linkedin.com/in/manjit-30389778" target="_blank">LinkedIn</a>
+      <a href="https://github.com/ermanjit1991" target="_blank">GitHub</a>
+      <a href="files/SoftwareDeveloper_Manjit.pdf" download>Resume</a>
+      <button class="dark-toggle" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Add Expense -->
+    <section class="add-expense">
+      <h2>Add New Expense</h2>
+      <input type="text" id="descInput" placeholder="Description">
+      <input type="number" id="amountInput" placeholder="Amount">
+      <input type="date" id="dateInput">
+      <select id="categorySelect">
+        <option value="Food">Food</option>
+        <option value="Transport">Transport</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Others" selected>Others</option>
+      </select>
+      <label>
+        <input type="checkbox" id="recurringCheckbox"> Recurring
+      </label>
+      <button onclick="addExpense()">Add Expense</button>
+    </section>
+
+    <!-- Filter -->
+    <section class="filter-expense">
+      <h2>Filter Expenses</h2>
+      <select id="filterCategory">
+        <option value="All">All Categories</option>
+        <option value="Food">Food</option>
+        <option value="Transport">Transport</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Others">Others</option>
+      </select>
+      <input type="date" id="filterDate">
+      <button onclick="filterExpenses()">Apply Filter</button>
+      <button onclick="clearFilter()">Clear Filter</button>
+    </section>
+
+    <!-- Expenses List -->
+    <section class="expenses-list">
+      <h2>Expenses</h2>
+      <ul id="expensesList"></ul>
+    </section>
+
+    <!-- Summary & Chart -->
+    <section class="summary">
+      <h2>Summary</h2>
+      <p>Total Expenses: $<span id="totalExpense">0</span></p>
+      <canvas id="expenseChart" width="400" height="400"></canvas>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Manjit | Web Developer</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
